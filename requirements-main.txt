@@ -1,0 +1,22 @@
+mediapipe>=0.10.30
+protobuf<4
+c2pa-python
+scipy
+numpy>=1.24.0
+opencv-python>=4.8.0
+httpx
+pydantic
+python-dotenv
+Pillow
+fastapi>=0.100.0
+uvicorn>=0.23.0
+python-multipart
+# Evaluation & Data tools
+datasets
+tqdm
+scikit-learn
+pandas
+seaborn
+matplotlib
+kagglehub
+sqlite-vec

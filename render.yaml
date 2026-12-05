@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: aegis-x-unleashed
+    runtime: docker
+    plan: standard
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: AEGISX_HOST
+        value: 0.0.0.0
+      - key: AEGISX_RELOAD
+        value: "false"
+      - key: AEGISX_INCLUDE_LLM
+        value: "false"
+      - key: AEGISX_MODEL_DIR
+        value: /app/models
+      - key: LOG_LEVEL
+        value: INFO
+      # Optional: set OLLAMA_ENDPOINT + AEGISX_INCLUDE_LLM=true if using an external Ollama server
+      # Optional: set KAGGLE_USERNAME + KAGGLE_KEY if your Kaggle weights dataset is private
+      # Optional: set AEGISX_MODEL_BASE_URL if hosting .pth files on S3/R2/HuggingFace
