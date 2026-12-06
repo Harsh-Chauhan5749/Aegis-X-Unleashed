@@ -1,4 +1,4 @@
-"""Download Aegis-X model weights if missing (for Render / Docker deployments).
+"""Download Aegis-X model weights if missing (for Render / cloud deployments).
 
 Usage:
     python scripts/download_models.py [--prefetch-clip]
@@ -68,7 +68,7 @@ def ensure_pth_weights() -> None:
             f"Failed to download model weights from Kaggle '{KAGGLE_DATASET}': {e}. "
             "On Render, either: (1) set KAGGLE_USERNAME and KAGGLE_KEY env vars, "
             "(2) set AEGISX_MODEL_BASE_URL to a direct download base URL, or "
-            "(3) attach a Render Persistent Disk at /app/models containing the weights."
+            "(3) attach a Render Persistent Disk at models/ containing the weights."
         ) from e
     print(f"[OK] Dataset cached at {dataset_path}")
 

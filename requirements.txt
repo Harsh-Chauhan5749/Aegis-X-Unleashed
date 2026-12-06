@@ -1,15 +1,16 @@
 # =============================================================================
-# Aegis-X Unleashed — Detailed Production Requirements (Render / Cloud CPU)
+# Aegis-X Unleashed — Detailed Production Requirements (Render Native Python)
 # =============================================================================
-# Use this file for Render Native Python deployments (`pip install -r requirements.txt`)
-# or single-environment Linux/cloud deployments.
+# Single-environment requirements file for Render (`runtime: python`) and
+# Docker-free cloud/local deployments (`pip install -r requirements.txt`).
 #
 # Notes:
 # - Uses PyTorch CPU wheels (--extra-index-url) to avoid ~2.5 GB of CUDA libraries
 #   on Render CPU instances.
-# - Uses opencv-python-headless to prevent missing libGL.so.1 errors on headless Linux.
-# - For local NVIDIA CUDA GPU + isolated dual-venv setup, continue using
-#   `requirements-main.txt` (.venv_main) and `requirements-gpu.txt` (.venv_gpu).
+# - Uses opencv-contrib-python-headless to prevent missing libGL.so.1 errors on
+#   headless Linux servers while preserving full OpenCV + MediaPipe compatibility.
+# - For local NVIDIA CUDA GPU + isolated dual-venv setup, `requirements-main.txt`
+#   (.venv_main) and `requirements-gpu.txt` (.venv_gpu) remain supported.
 # =============================================================================
 
 --extra-index-url https://download.pytorch.org/whl/cpu
@@ -27,13 +28,13 @@ python-dotenv>=1.0.1
 numpy>=1.26.0,<3.0.0
 scipy>=1.11.0,<2.0.0
 Pillow>=10.2.0,<13.0.0
-opencv-python-headless>=4.8.0,<6.0.0
+opencv-contrib-python-headless>=4.8.0,<6.0.0
 
 # --- CPU Forensic Tools (Face Mesh, Provenance / C2PA) ---
 mediapipe>=0.10.30
 c2pa-python>=0.30.0
 cryptography>=42.0.0
-protobuf>=3.20.3,<7.0.0
+protobuf>=3.20.3
 
 # --- Deep Learning Specialists (FreqNet, UnivFD, Xception, SBI) ---
 torch>=2.2.0

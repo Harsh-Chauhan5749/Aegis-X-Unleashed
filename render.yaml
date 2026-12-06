@@ -1,11 +1,21 @@
 services:
   - type: web
     name: aegis-x-unleashed
-    runtime: docker
+    runtime: python
     plan: standard
-    dockerfilePath: ./Dockerfile
+    buildCommand: >-
+      pip install --upgrade pip &&
+      pip install -r requirements.txt &&
+      pip uninstall -y opencv-contrib-python opencv-python &&
+      pip install --no-deps --force-reinstall opencv-contrib-python-headless>=4.8.0 &&
+      python scripts/download_models.py --prefetch-clip
+    startCommand: >-
+      python scripts/download_models.py &&
+      uvicorn run_web:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
       - key: AEGISX_HOST
         value: 0.0.0.0
       - key: AEGISX_RELOAD
@@ -13,7 +23,7 @@ services:
       - key: AEGISX_INCLUDE_LLM
         value: "false"
       - key: AEGISX_MODEL_DIR
-        value: /app/models
+        value: models
       - key: LOG_LEVEL
         value: INFO
       # Optional: set OLLAMA_ENDPOINT + AEGISX_INCLUDE_LLM=true if using an external Ollama server
